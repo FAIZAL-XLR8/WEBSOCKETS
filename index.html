@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+    <h1 >Chat App</h1>
+    <input id="roomCreate" placeholder="Enter ur room"></input>
+    <button onclick="roomJoin()">Join</button>
+    <div>
+      
+    </div>
+    <div id="messageDisplay" style="background-color: aqua; height: 300px;;">   </div>
+    <input  type="text" placeholder="type your mssg" id="message">
+    <button onclick="sendMessage()">Send</button>
+    <script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  console.log(socket);
+    const messageDisplay = document.getElementById("messageDisplay");
+    const messageInput = document.getElementById("message");
+    function sendMessage()
+    {
+        const msg = messageInput.value;
+        socket.emit('message', msg);
+        // above line sends msg to backend and then it is catched by the client whose first parameter is also message 
+        const element = document.createElement('div');
+        element.textContent = msg;
+        element.style.textAlign = 'right';
+        
+        messageDisplay.appendChild(element);
+        messageInput.value = "";
+    }
+  socket.on('new-message', (data)=>{
+ 
+   const element =  document.createElement('div');
+   element.textContent = data;
+    messageDisplay.appendChild(element)
+  })
+
+  const oneToOne =()=>
+  {
+    const oneMan = document.getElementById('')
+socket.emit('message', ({roomId, message}));
+  }
+  
+
+function roomJoin()
+{
+  const roomNumber = document.getElementById('roomCreate');
+  const roomValue = roomNumber.value;
+  socket.emit('join-room', roomValue)
+  roomNumber.value="";
+  const element = document.createElement('div');
+  element.textContent = `Welcome to the room ${roomValue}`;
+  messageDisplay.appendChild(element);
+  }
+</script>
+ 
+</body>
+</html>
+
+<!-- mai kya kar rha as a client
+ //connect socket = io();
+ const msg = inputBar.value;
+ socket.emit('message', mssg);
+ mai jb recive kr rha
+ socket.on('new-message',(data)=>{
+ display the mssg})
+
+//Backend
+create http
+const httpServer = http.createServer(expressApp);
+import kro scket io server
+const {Server} = require("socket.io")
+now convert httpSever into websocket
+const io = new Server(httpServer);
+now 
+io.on('connection', (client) =>{
+//connection when on 
+cosnole.log(user client.id connected)
+client.on('message', (data)=>{
+console.log(recieved data from client.id);
+io.emit('new-message', data);
+-----------or------
+client.broadcast.emit('new-message', data);
+})
+//if server has to send to other clients or to everyone it will be sent as new message
+
+})
+<this made socket io -->
+
+
